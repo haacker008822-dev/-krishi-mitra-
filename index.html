@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Kisan Pro — AI Agriculture Assistant</title>
+  <meta name="description" content="Smart Kisan Pro: AI-powered agriculture app for Indian farmers. Real-time weather, crop disease detection, mandi prices, government schemes and more.">
+  <meta name="theme-color" content="#1B5E20">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Smart Kisan Pro">
+  <meta property="og:description" content="AI-powered agriculture assistant for Indian farmers">
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-brand">
+    <span class="leaf">🌾</span>
+    Smart Kisan Pro
+  </div>
+  <div class="nav-tabs" id="mobile-nav">
+    <button class="nav-tab active" data-screen="home">🏠 Home</button>
+    <button class="nav-tab" data-screen="chat">🤖 AI Chat</button>
+    <button class="nav-tab" data-screen="weather">🌤️ Weather</button>
+    <button class="nav-tab" data-screen="disease">🔬 Disease</button>
+    <button class="nav-tab" data-screen="fertilizer">🧪 Fertilizer</button>
+    <button class="nav-tab" data-screen="mandi">💰 Mandi</button>
+    <button class="nav-tab" data-screen="schemes">🏛️ Schemes</button>
+  </div>
+  <button class="nav-hamburger" id="hamburger">☰</button>
+</nav>
+
+<main class="main">
+
+<!-- ══════════════════════════════════════════════════════
+     HOME
+═══════════════════════════════════════════════════════ -->
+<section class="screen active" id="screen-home">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-icon">🌾</div>
+        <h1>Smart Kisan Pro</h1>
+        <p>India's most powerful AI-powered agriculture assistant. Real-time weather, disease detection, mandi prices and more — all in one place.</p>
+        <div class="hero-badges">
+          <span class="hero-badge">🤖 Gemini 1.5 Flash (FREE)</span>
+          <span class="hero-badge">🌤️ Open-Meteo Weather</span>
+          <span class="hero-badge">💰 Agmarknet Live</span>
+          <span class="hero-badge">🇮🇳 Made for India</span>
+        </div>
+        <p style="color:rgba(255,255,255,.6);font-size:.85rem;margin-top:8px">खेती को स्मार्ट बनाएं — Powered by AI</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature Grid -->
+  <div class="container">
+    <div class="features-grid py-12">
+
+      <div class="feature-card" style="background:linear-gradient(135deg,#1565C0,#42A5F5)" onclick="goFeature('chat')">
+        <div class="fc-icon">🤖</div>
+        <h3>AI Chatbot</h3>
+        <p>Ask anything in Hindi or English — Gemini 1.5 Flash — FREE AI, instant responses</p>
+        <span class="fc-arrow">→</span>
+      </div>
+
+      <div class="feature-card" style="background:linear-gradient(135deg,#004D40,#00ACC1)" onclick="goFeature('weather')">
+        <div class="fc-icon">🌤️</div>
+        <h3>Live Weather</h3>
+        <p>Open-Meteo free API — GPS location, 5-day forecast & farming advice. No API key needed</p>
+        <span class="fc-arrow">→</span>
+      </div>
+
+      <div class="feature-card" style="background:linear-gradient(135deg,#B71C1C,#EF5350)" onclick="goFeature('disease')">
+        <div class="fc-icon">🔬</div>
+        <h3>Disease Detection</h3>
+        <p>Upload crop photo — Gemini Vision AI diagnoses disease and suggests treatment</p>
+        <span class="fc-arrow">→</span>
+      </div>
+
+      <div class="feature-card" style="background:linear-gradient(135deg,#4A148C,#AB47BC)" onclick="goFeature('fertilizer')">
+        <div class="fc-icon">🧪</div>
+        <h3>Fertilizer Scanner</h3>
+        <p>Search by name or scan fertilizer bag photo — get complete NPK info</p>
+        <span class="fc-arrow">→</span>
+      </div>
+
+      <div class="feature-card" style="background:linear-gradient(135deg,#E65100,#FFA726)" onclick="goFeature('mandi')">
+        <div class="fc-icon">💰</div>
+        <h3>Mandi Bhav</h3>
+        <p>Live crop prices from Agmarknet via data.gov.in — search any commodity</p>
+        <span class="fc-arrow">→</span>
+      </div>
+
+      <div class="feature-card" style="background:linear-gradient(135deg,#1B5E20,#66BB6A)" onclick="goFeature('schemes')">
+        <div class="fc-icon">🏛️</div>
+        <h3>Govt. Schemes</h3>
+        <p>PM-KISAN, PMFBY, KCC and 8 real government agriculture schemes with apply links</p>
+        <span class="fc-arrow">→</span>
+      </div>
+
+    </div>
+
+    <!-- About strip -->
+    <div class="card mb-4" style="border-left:4px solid var(--green-500)">
+      <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+        <div style="font-size:2rem">💡</div>
+        <div>
+          <h3 style="color:var(--green-900);margin-bottom:6px">All Features Use Real APIs</h3>
+          <p style="color:var(--text-sec);font-size:.9rem;line-height:1.6">
+            This app is fully connected to <strong>Google Gemini</strong> for AI, 
+            <strong>Google Weather API</strong> for real-time weather with GPS, 
+            <strong>data.gov.in Agmarknet</strong> for live mandi prices, 
+            and real Government of India scheme data. No mock data.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <strong>🌾 Smart Kisan Pro</strong> — Built for Indian Farmers &nbsp;|&nbsp;
+    Powered by Google Gemini (FREE) • Open-Meteo • Agmarknet &nbsp;|&nbsp;
+    Open source on <strong>GitHub</strong>
+  </footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     CHATBOT
+═══════════════════════════════════════════════════════ -->
+<section class="screen chat-screen" id="screen-chat">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-info">
+      <h3>Smart Kisan AI</h3>
+      <span id="chat-status-label">Gemini 1.5 Flash • Hindi & English</span>
+    </div>
+    <button class="btn btn-outline" style="margin-left:auto;padding:8px 14px;font-size:.8rem" onclick="ChatApp.messages=[];document.getElementById('chat-messages').innerHTML='';ChatApp.init()">🔄 Clear</button>
+  </div>
+  <!-- API Key Banner -->
+  <div id="chat-key-banner" style="display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--border);font-size:.85rem;font-weight:500;flex-wrap:wrap"></div>
+  <div class="quick-chips">
+    <button class="chip" onclick="ChatApp.sendQuick('Wheat farming tips')">🌾 Wheat Tips</button>
+    <button class="chip" onclick="ChatApp.sendQuick('Paddy disease treatment')">🌿 Rice Disease</button>
+    <button class="chip" onclick="ChatApp.sendQuick('PM-KISAN eligibility')">🏛️ PM-KISAN</button>
+    <button class="chip" onclick="ChatApp.sendQuick('Fertilizer for cotton')">🧪 Cotton Fertilizer</button>
+    <button class="chip" onclick="ChatApp.sendQuick('गेहूं की सिंचाई कब करें')">💧 गेहूं सिंचाई</button>
+    <button class="chip" onclick="ChatApp.sendQuick('Organic farming tips')">🌱 Organic</button>
+    <button class="chip" onclick="ChatApp.sendQuick('Mandi price guidance')">💰 Mandi Tips</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-input-area">
+    <textarea id="chat-input" rows="1" placeholder="Ask about crops, diseases, schemes, weather... (Hindi/English)"></textarea>
+    <button class="send-btn" id="send-btn" onclick="ChatApp.send()">➤</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     WEATHER
+═══════════════════════════════════════════════════════ -->
+<section class="screen" id="screen-weather">
+  <div class="container py-8">
+    <div class="section-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div>
+          <h2>🌤️ Live Weather</h2>
+          <p>Real-time weather via Open-Meteo — GPS location, no API key required</p>
+        </div>
+        <button class="btn btn-outline" onclick="WeatherApp.loaded=false;WeatherApp.load()">🔄 Refresh</button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="weather-loading" class="loading-box">
+      <div class="spinner"></div>
+      <p>Detecting your location via GPS...<br>मौसम जानकारी ला रहे हैं...</p>
+    </div>
+
+    <!-- Error -->
+    <div id="weather-error" class="hidden">
+      <div class="alert alert-error">
+        ❌ <span class="err-msg"></span>
+      </div>
+      <div class="alert alert-info">
+        💡 <strong>Fix:</strong> Allow location access when browser asks. Also make sure <strong>Weather API</strong> is enabled in Google Cloud Console for your key.
+      </div>
+      <button class="btn btn-primary mt-4" onclick="WeatherApp.loaded=false;WeatherApp.load()">Try Again</button>
+    </div>
+
+    <!-- Content -->
+    <div id="weather-content" class="hidden">
+      <!-- Hero -->
+      <div class="weather-hero">
+        <div class="weather-main">
+          <div class="city" id="w-city">📍 Detecting location...</div>
+          <div class="temp" id="w-temp">--°C</div>
+          <div class="desc" id="w-desc">--</div>
+          <div class="range" id="w-range">H: --°&nbsp;&nbsp;L: --°</div>
+        </div>
+        <div class="weather-icon-box">
+          <div class="w-emoji-display" id="w-emoji">🌤️</div>
+          <div class="w-feels-label">Feels Like</div>
+          <div class="w-feels-val" id="w-feels-hero">--°C</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="weather-stats">
+        <div class="stat-card"><div class="stat-icon">🌡️</div><div class="stat-val" id="w-feels">--</div><div class="stat-lbl">Feels Like</div></div>
+        <div class="stat-card"><div class="stat-icon">💧</div><div class="stat-val" id="w-humid">--</div><div class="stat-lbl">Humidity</div></div>
+        <div class="stat-card"><div class="stat-icon">💨</div><div class="stat-val" id="w-wind">--</div><div class="stat-lbl">Wind Speed</div></div>
+        <div class="stat-card"><div class="stat-icon">🔵</div><div class="stat-val" id="w-press">--</div><div class="stat-lbl">Pressure</div></div>
+        <div class="stat-card"><div class="stat-icon">👁️</div><div class="stat-val" id="w-vis">--</div><div class="stat-lbl">Visibility</div></div>
+        <div class="stat-card"><div class="stat-icon">📍</div><div class="stat-val" id="w-loc" style="font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">--</div><div class="stat-lbl">Location</div></div>
+      </div>
+
+      <!-- Farming Advice -->
+      <div class="advice-card">
+        <h4>🌱 Farming Advice Today</h4>
+        <div id="w-advice"></div>
+      </div>
+
+      <!-- 5-day Forecast -->
+      <h3 style="color:var(--green-900);margin:20px 0 12px">📅 5-Day Forecast</h3>
+      <div class="forecast-row" id="forecast-row"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     DISEASE DETECTION
+═══════════════════════════════════════════════════════ -->
+<section class="screen" id="screen-disease">
+  <div class="container py-8">
+    <div class="section-header">
+      <h2>🔬 Crop Disease Detection</h2>
+      <p>Upload a photo of your crop — Gemini Vision (FREE) diagnoses disease and recommends treatment</p>
+    </div>
+
+    <div class="alert alert-info mb-4">
+      💡 Take a clear, close-up photo of affected leaves, stem or fruit for best AI accuracy.
+    </div>
+
+    <!-- Upload Zone -->
+    <div class="upload-zone" id="disease-upload-zone">
+      <div class="upload-icon">📷</div>
+      <div class="upload-text">
+        <h3>Drop crop image here or click to upload</h3>
+        <p>Supports JPG, PNG, WebP • Max 10MB</p>
+      </div>
+    </div>
+    <input type="file" id="disease-file-input" accept="image/*" style="display:none">
+
+    <div class="upload-actions mt-4">
+      <button class="btn btn-outline" id="disease-cam-btn">📸 Take Photo</button>
+      <button class="btn btn-outline" onclick="document.getElementById('disease-file-input').click()">🖼️ Upload from Gallery</button>
+    </div>
+
+    <button class="btn btn-primary btn-full mt-4" id="disease-analyze-btn" disabled onclick="DiseaseApp.analyze()">
+      🔬 Analyze Disease with AI
+    </button>
+
+    <!-- Loading -->
+    <div id="disease-loading" class="hidden loading-box mt-4">
+      <div class="spinner"></div>
+      <p>Gemini Vision is analyzing your crop image...<br>This takes 10–20 seconds</p>
+    </div>
+
+    <!-- Result -->
+    <div id="disease-result" class="result-box hidden">
+      <h4>🧠 AI Analysis Report</h4>
+      <div class="result-content" id="disease-result-text"></div>
+      <div class="alert alert-warn mt-4" style="font-size:.82rem">
+        ⚠️ AI analysis is advisory. For critical decisions, consult your local KVK (Krishi Vigyan Kendra).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     FERTILIZER
+═══════════════════════════════════════════════════════ -->
+<section class="screen" id="screen-fertilizer">
+  <div class="container py-8">
+    <div class="section-header">
+      <h2>🧪 Fertilizer Scanner</h2>
+      <p>Search by name from our database, or scan a fertilizer bag photo with AI</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="fert-tabs">
+      <button class="fert-tab active" data-fert-tab="search" onclick="FertApp.switchTab('search')">🔍 Search by Name</button>
+      <button class="fert-tab" data-fert-tab="scan" onclick="FertApp.switchTab('scan')">📷 Scan Image</button>
+    </div>
+
+    <!-- Search Panel -->
+    <div id="fert-search-panel">
+      <div style="display:flex;gap:10px">
+        <input class="input" id="fert-search-input" placeholder="Enter fertilizer name (e.g., Urea, DAP, MOP)">
+        <button class="btn btn-primary" onclick="FertApp.search()">Search</button>
+      </div>
+      <div class="fert-chip-grid mt-4">
+        <button class="chip" onclick="FertApp.search('Urea')">Urea</button>
+        <button class="chip" onclick="FertApp.search('DAP')">DAP</button>
+        <button class="chip" onclick="FertApp.search('MOP')">MOP / Potash</button>
+        <button class="chip" onclick="FertApp.search('SSP')">SSP</button>
+        <button class="chip" onclick="FertApp.search('NPK')">NPK</button>
+        <button class="chip" onclick="FertApp.search('Zinc')">Zinc Sulphate</button>
+      </div>
+      <div id="fert-not-found" class="alert alert-warn hidden"></div>
+      <div id="fert-result" class="fert-result hidden"></div>
+    </div>
+
+    <!-- Scan Panel -->
+    <div id="fert-scan-panel" class="hidden">
+      <div class="alert alert-info mb-4">📸 Take a clear photo of the fertilizer bag/packet label. AI will identify NPK composition, usage and crop recommendations.</div>
+      <div class="upload-zone" id="fert-scan-zone">
+        <div class="upload-icon">🏷️</div>
+        <div class="upload-text">
+          <h3>Drop fertilizer bag image here</h3>
+          <p>AI will identify composition automatically</p>
+        </div>
+      </div>
+      <input type="file" id="fert-scan-input" accept="image/*" style="display:none">
+      <button class="btn btn-outline mt-4" onclick="document.getElementById('fert-scan-input').click()">📷 Select / Take Photo</button>
+      <div id="fert-scan-loading" class="hidden loading-box mt-4">
+        <div class="spinner"></div>
+        <p>AI is reading the fertilizer bag...</p>
+      </div>
+      <div id="fert-scan-result" class="result-box hidden mt-4">
+        <h4>🧪 AI Fertilizer Analysis</h4>
+        <div class="result-content" id="fert-scan-text"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     MANDI BHAV
+═══════════════════════════════════════════════════════ -->
+<section class="screen" id="screen-mandi">
+  <div class="container py-8">
+    <div class="section-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div>
+          <h2>💰 Mandi Bhav</h2>
+          <p>Live crop prices from Agmarknet — data.gov.in</p>
+        </div>
+        <button class="btn btn-outline" onclick="MandiApp.load(MandiApp.currentQuery)">🔄 Refresh</button>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div style="display:flex;gap:10px;margin-bottom:14px">
+      <input class="input" id="mandi-search" placeholder="Search commodity (e.g., Wheat, Onion, Cotton)">
+      <button class="btn btn-primary" onclick="MandiApp.search()">Search</button>
+    </div>
+
+    <!-- Quick Chips -->
+    <div class="mandi-chips">
+      <button class="mandi-chip" data-q="Wheat"    onclick="MandiApp.quickSearch('Wheat')">Wheat</button>
+      <button class="mandi-chip" data-q="Rice"     onclick="MandiApp.quickSearch('Rice')">Rice</button>
+      <button class="mandi-chip" data-q="Soybean"  onclick="MandiApp.quickSearch('Soybean')">Soybean</button>
+      <button class="mandi-chip" data-q="Onion"    onclick="MandiApp.quickSearch('Onion')">Onion</button>
+      <button class="mandi-chip" data-q="Potato"   onclick="MandiApp.quickSearch('Potato')">Potato</button>
+      <button class="mandi-chip" data-q="Tomato"   onclick="MandiApp.quickSearch('Tomato')">Tomato</button>
+      <button class="mandi-chip" data-q="Cotton"   onclick="MandiApp.quickSearch('Cotton')">Cotton</button>
+      <button class="mandi-chip" data-q="Mustard"  onclick="MandiApp.quickSearch('Mustard')">Mustard</button>
+      <button class="mandi-chip" data-q="Garlic"   onclick="MandiApp.quickSearch('Garlic')">Garlic</button>
+      <button class="mandi-chip" data-q="Maize"    onclick="MandiApp.quickSearch('Maize')">Maize</button>
+      <button class="mandi-chip" data-q="Groundnut"onclick="MandiApp.quickSearch('Groundnut')">Groundnut</button>
+      <button class="mandi-chip" data-q="Arhar"    onclick="MandiApp.quickSearch('Arhar')">Arhar Dal</button>
+    </div>
+
+    <!-- Loading -->
+    <div id="mandi-loading" class="loading-box">
+      <div class="spinner"></div>
+      <p>Fetching live mandi prices...<br>मंडी भाव लाए जा रहे हैं...</p>
+    </div>
+
+    <!-- Content -->
+    <div id="mandi-content" class="hidden">
+      <div class="status-bar">
+        <span class="status-dot"></span>
+        <span id="mandi-info" style="font-size:.85rem;color:var(--text-sec)"></span>
+      </div>
+      <div class="mandi-table-wrap">
+        <table class="mandi-table">
+          <thead>
+            <tr>
+              <th>Commodity</th>
+              <th>Market</th>
+              <th>District</th>
+              <th>State</th>
+              <th>Modal Price</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="mandi-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     GOVERNMENT SCHEMES
+═══════════════════════════════════════════════════════ -->
+<section class="screen" id="screen-schemes">
+  <div class="container py-8">
+    <div class="section-header">
+      <h2>🏛️ Government Schemes</h2>
+      <p>8 real Government of India agriculture schemes — click to see eligibility and apply</p>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:24px">
+      <input class="input" id="schemes-search" placeholder="Search schemes (e.g., insurance, credit, pension)">
+    </div>
+
+    <div class="schemes-grid" id="schemes-grid"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- Scripts -->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
